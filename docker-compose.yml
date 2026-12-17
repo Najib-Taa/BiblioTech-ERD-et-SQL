@@ -1,0 +1,18 @@
+services:
+  db:
+    image: postgres:17
+    container_name: mediatheque-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: mediatheque_user
+      POSTGRES_PASSWORD: "BiblioTech_2026!"
+      POSTGRES_DB: mediatheque
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - mediatheque_data:/var/lib/postgresql/data
+
+volumes:
+  mediatheque_data:
+    external: true
+    name: mediatheque_data
