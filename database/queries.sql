@@ -38,7 +38,7 @@ SELECT
     FROM adherents a
     LEFT JOIN prets p
     ON a.id_adherent = p.id_adherent
-    GROUP BY a.id_adherent, a.nom, a.prenom
+    GROUP BY a.id_adherent, a.nom, a.prenom;
 
 
 -- 6. Afficher les adhérents ayant effectué plus d'un prêt.
@@ -51,3 +51,25 @@ SELECT
     ON a.id_adherent = p.id_adherent
     GROUP BY a.id_adherent, a.nom, a.prenom
     HAVING COUNT(p.id_pret) > 1;
+
+-- 7. Calculer le nombre total d'exemplaires par catégorie.
+SELECT
+    c.libelle,
+    SUM(o.nombre_exemplaires) AS total_exemplaires
+FROM categories c
+INNER JOIN ouvrage_categorie oc
+ON c.id_categorie = oc.id_categorie
+INNER JOIN ouvrages o
+ON oc.id_ouvrage = o.id_ouvrage
+GROUP BY c.id_categorie, c.libelle;
+
+-- 8. Calculer le nombre moyen d'exemplaires par catégorie.
+SELECT
+    c.libelle,
+    AVG(o.nombre_exemplaires) AS moyenne_exemplaires
+FROM categories c
+INNER JOIN ouvrage_categorie oc
+ON c.id_categorie = oc.id_categorie
+INNER JOIN ouvrages o
+ON oc.id_ouvrage = o.id_ouvrage
+GROUP BY c.id_categorie, c.libelle;
